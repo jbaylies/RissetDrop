@@ -95,9 +95,5 @@ private:
 /** Sets a parameter to a real value as one host gesture. */
 void setParameterAsGesture (yup::AudioParameter& parameter, float value);
 
-/** YUP paints on a render thread; changes to which components are shown go
-    through here, holding the window's graphics context, so no paint is in
-    progress. Message thread only. */
-void runWithGraphicsLock (yup::Component& component, const std::function<void()>& fn);
 
 } // namespace rissetdrop::ui

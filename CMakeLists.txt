@@ -85,8 +85,10 @@ yup_audio_plugin (
         yup::yup_gui
         yup::yup_audio_processors)
 
-# ==== The standalone app processes the audio interface's input, and macOS
-# hands an app silence unless its Info.plist says why it wants the microphone.
+# ==== The standalone app's Info.plist: YUP's template files every app under
+# Developer Tools, so the app gets its own copy, filed under Music. It also says
+# why the app wants the microphone, which macOS needs before it hands the app
+# anything but silence.
 if (TARGET ${target_name}_standalone_plugin)
     set_target_properties (${target_name}_standalone_plugin PROPERTIES
         MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_LIST_DIR}/cmake/StandaloneInfo.plist.in"

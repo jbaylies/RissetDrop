@@ -18,14 +18,6 @@ void setParameterAsGesture (yup::AudioParameter& parameter, float value)
     parameter.endChangeGesture();
 }
 
-void runWithGraphicsLock (yup::Component& component, const std::function<void()>& fn)
-{
-    if (auto* native = component.getNativeComponent())
-        native->runWithGraphicsContext (fn);
-    else
-        fn();
-}
-
 namespace
 {
 constexpr float knobCaptionHeight = 13.0f;
@@ -164,11 +156,8 @@ void ParamKnob::beginTyping()
     if (typing)
         return;
     typing = true;
-    runWithGraphicsLock (*this, [this]
-    {
-        valueEditor.setText (parameter->toString(), yup::dontSendNotification);
-        valueEditor.setVisible (true);
-    });
+    valueEditor.setText (parameter->toString(), yup::dontSendNotification);
+    valueEditor.setVisible (true);
     valueEditor.takeKeyboardFocus();
     valueEditor.selectAll();
     repaint();
@@ -193,7 +182,7 @@ void ParamKnob::endTyping (bool commit)
         }
     }
 
-    runWithGraphicsLock (*this, [this] { valueEditor.setVisible (false); });
+    valueEditor.setVisible (false);
     repaint();
 }
 
