@@ -6,7 +6,7 @@ whatever is playing keeps accelerating without ever getting faster; release it
 and it eases back and lands in time with the track.
 
 Built with [YUP](https://github.com/kunitoki/yup) as VST3, AU, CLAP and a
-standalone app, for macOS and Windows.
+standalone app, for macOS, Windows and Linux (x86_64, with LV2 too).
 
 ![RissetDrop: the spiral and DROP button in the middle, Rate, Ramp, Loop and Capture on the left, Focus, Voices and Mix on the right, tempo, return and mode along the bottom](screenshot.png)
 
@@ -70,8 +70,13 @@ in the loop.
 
 ## Building
 
-You need CMake 3.31 or later, plus Xcode's command line tools on macOS or
-Visual Studio 2022 (or its Build Tools) with the C++ workload on Windows.
+You need CMake 3.31 or later, plus Xcode's command line tools on macOS,
+Visual Studio 2022 (or its Build Tools) with the C++ workload on Windows, or
+clang and YUP's Linux packages on Linux. On Ubuntu or Debian:
+
+```bash
+sudo apt install clang ninja-build libasound2-dev libjack-jackd2-dev libcurl4-openssl-dev libfreetype6-dev libfontconfig1-dev libx11-dev libxcursor-dev libxext-dev libxi-dev libxinerama-dev libxrandr-dev libxkbcommon-dev libgl1-mesa-dev libegl1-mesa-dev
+```
 
 ```bash
 git clone --recurse-submodules https://github.com/jbaylies/RissetDrop.git
