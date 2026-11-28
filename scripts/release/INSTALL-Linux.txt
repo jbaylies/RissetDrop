@@ -4,8 +4,7 @@ RissetDrop @VERSION@ for Linux
 An audio effect that makes the beat seem to speed up (or slow down) forever,
 for drops, risers and fills. VST3, CLAP and LV2 plugins plus a standalone app.
 Built on Ubuntu 22.04: runs on Linux with glibc 2.35 or later (Ubuntu 22.04,
-Debian 12, Fedora 36 and newer). Use the x86_64 download on a PC and the
-aarch64 one on 64-bit ARM, such as a Raspberry Pi 4 or 5.
+Debian 12, Fedora 36 and newer). For 64-bit PCs (x86_64).
 
 Source and manual: https://github.com/jbaylies/RissetDrop
 
