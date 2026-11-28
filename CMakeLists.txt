@@ -67,6 +67,7 @@ yup_audio_plugin (
     PLUGIN_VERSION "${target_version}"
     PLUGIN_DESCRIPTION "${plugin_description}"
     PLUGIN_URL "${plugin_url}"
+    PLUGIN_MICROPHONE_USAGE "RissetDrop processes your audio input in real time."
     PLUGIN_IS_SYNTH OFF
     PLUGIN_IS_MONO OFF
     PLUGIN_CREATE_CLAP ON
@@ -85,13 +86,10 @@ yup_audio_plugin (
         yup::yup_gui
         yup::yup_audio_processors)
 
-# ==== The standalone app's Info.plist: YUP's template files every app under
-# Developer Tools, so the app gets its own copy, filed under Music. It also says
-# why the app wants the microphone, which macOS needs before it hands the app
-# anything but silence.
+# ==== The standalone app's copyright, which YUP's Info.plist leaves to the
+# target. YUP files the app under Music and puts PLUGIN_MICROPHONE_USAGE in it.
 if (TARGET ${target_name}_standalone_plugin)
     set_target_properties (${target_name}_standalone_plugin PROPERTIES
-        MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_LIST_DIR}/cmake/StandaloneInfo.plist.in"
         MACOSX_BUNDLE_COPYRIGHT "${plugin_copyright}")
 endif()
 
